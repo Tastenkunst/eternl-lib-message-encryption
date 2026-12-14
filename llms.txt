@@ -1,0 +1,18 @@
+# @eternl/message-encryption
+
+> CIP-83 basic encrypted transaction messages and compatible JSON payloads. Visibility: public. License: Apache-2.0.
+
+## Docs
+
+- [`README.md`](./README.md)
+- [`CHANGELOG.md`](./CHANGELOG.md)
+- [`package.json`](./package.json)
+
+## Entry Points
+
+- [`@eternl/message-encryption`](./dist/index.d.mts)
+
+## Optional
+
+- [`LICENSE`](./LICENSE)
+- [`dist/`](./dist/)
