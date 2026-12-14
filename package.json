@@ -1,6 +1,6 @@
 {
   "name": "@eternl/message-encryption",
-  "version": "0.0.0",
+  "version": "0.70.1",
   "description": "CIP-83 basic encrypted transaction messages and compatible JSON payloads.",
   "license": "Apache-2.0",
   "repository": {
