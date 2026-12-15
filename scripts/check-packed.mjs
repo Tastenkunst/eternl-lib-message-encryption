@@ -58,7 +58,12 @@ try {
     }
   `
   const ts                    = `
-    import { encryptMessageLines, decryptMessageLines } from '@eternl/message-encryption'
+    import { decryptMessage, encryptMessageLines, decryptMessageLines } from '@eternl/message-encryption'
+    const payload = decryptMessage('encoded', 'test')
+    // @ts-expect-error Legacy JSON can also be an object, scalar or mixed array.
+    const unchecked: Promise<string[]> = payload
+    // @ts-expect-error Nested values must be checked before accessing them.
+    payload.then(value => Array.isArray(value) && value[0].toUpperCase())
     const encoded: Promise<string> = encryptMessageLines(['test'] as const, 'test')
     const decoded: Promise<string[]> = encoded.then(value => decryptMessageLines(value, 'test'))
   `

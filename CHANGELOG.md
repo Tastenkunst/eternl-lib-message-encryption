@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Type the legacy decryption result as JSON with top-level strings split into lines. Use decryptMessageLines for validated string arrays.
 - Include the changelog in the npm archive so the package index works offline.
 
 ## 0.70.1

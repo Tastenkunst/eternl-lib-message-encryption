@@ -111,6 +111,14 @@ describe('CIP-83 basic messages', () => {
     await expect(decryptMessageLines(seal(value, 'legacy'), 'legacy')).resolves.toEqual(value.split('\n'))
   })
 
+  it('preserves non-string JSON scalars and nested values', async () => {
+
+    for (const payload of [ null, false, 0, [ 'one', { count: 2 }, null ] ]) {
+
+      await expect(decryptMessage(seal(payload, 'metadata'), 'metadata')).resolves.toEqual(payload)
+    }
+  })
+
   it('retains the legacy JSON API without accepting objects as line arrays', async () => {
 
     const payload             = { text: 'hello world', index: 4, tags: [ 'a', 'b' ] }

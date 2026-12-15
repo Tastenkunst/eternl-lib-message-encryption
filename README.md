@@ -33,7 +33,8 @@ reads older single-string payloads by splitting them on newlines.
 `encryptMessage(value, password)` and `decryptMessage(encoded, password)`
 support JSON payloads. Arrays and objects retain their shape. Decoded strings
 become arrays of lines. The optional third parameter accepts only `basic`.
-Use the typed helpers for new transaction messages.
+Check the result before reading fields. A decrypted array can contain mixed
+JSON values. Use `decryptMessageLines` when you need an array of strings.
 
 ## Development
 

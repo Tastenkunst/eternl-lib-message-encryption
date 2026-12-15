@@ -61,8 +61,10 @@ export const encryptMessage   = async (msg: unknown, password: string, enc: stri
   }
 }
 
+type JsonValue                = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue }
+
 /** Legacy JSON decoder. Strings become lines, arrays and objects retain their shape. */
-export const decryptMessage   = async (msg: string, password: string, enc: string = 'basic'): Promise<any> => {
+export const decryptMessage   = async (msg: string, password: string, enc: string = 'basic'): Promise<Exclude<JsonValue, string>> => {
 
   if (enc !== 'basic')        { throw new Error('Unsupported decryption type: ' + enc) }
 
@@ -72,7 +74,7 @@ export const decryptMessage   = async (msg: string, password: string, enc: strin
     const salt                = envelope.subarray(prefix.length, HEADER_LENGTH)
     const { key, algorithm }  = await derive(salt, password, 'decrypt')
     const plaintext           = await globalThis.crypto.subtle.decrypt(algorithm, key, envelope.subarray(HEADER_LENGTH))
-    const payload             = JSON.parse(decoder.decode(plaintext))
+    const payload: JsonValue  = JSON.parse(decoder.decode(plaintext))
 
     return typeof payload === 'string' ? payload.split('\n') : payload
   }
